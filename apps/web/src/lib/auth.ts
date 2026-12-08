@@ -9,6 +9,7 @@ import { notFound, redirect } from 'next/navigation'
 import { isAdmin } from '@/features/admin/access'
 import { db } from './db'
 import { env } from './env'
+import { reportSignup } from './signup-notify'
 
 function createAuth() {
   const config = env()
@@ -30,6 +31,13 @@ function createAuth() {
     session: {
       // A signed cookie carries the session for five minutes, so most requests skip the database.
       cookieCache: { enabled: true, maxAge: 300 },
+    },
+    databaseHooks: {
+      user: {
+        create: {
+          after: (user) => reportSignup({ name: user.name || null, email: user.email }, config),
+        },
+      },
     },
     user: {
       additionalFields: {
