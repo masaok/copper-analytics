@@ -27,6 +27,8 @@ export interface Env {
   googleServiceAccount?: { clientEmail: string; privateKey: string }
   /** The one verified email address that may open /admin. Unset, nobody can. */
   adminEmail?: string
+  /** Reports each new account to the hosted service's owner (lib/signup-notify.ts). Unset, nothing is sent. */
+  signupNotifySecret?: string
   debug: boolean
 }
 
@@ -95,6 +97,7 @@ export function readEnv(source: Record<string, string | undefined>): Env {
     cookieDomain: source.COOKIE_DOMAIN,
     googleServiceAccount,
     adminEmail: source.ADMIN_EMAIL?.trim().toLowerCase() || undefined,
+    signupNotifySecret: source.SIGNUP_NOTIFY_SECRET || undefined,
     debug: source.COPPER_DEBUG === '1',
   }
 }
